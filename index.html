@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFG Simplifier — Theory of Automata</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════  HEADER  ═══════════════════════ -->
+  <header class="site-header">
+  <div class="container">
+    <span class="course-badge">Theory of Automata &amp; Formal Languages</span>
+    <h1 class="site-title">CFG Simplifier</h1>
+  </div>
+</header>
+
+  <main class="container">
+
+    <!-- ═══════════════════════  INPUT  ═══════════════════════ -->
+<section class="input-section">
+
+  <div class="format-text">
+    Format: <code>S -> AB | ε</code> · Uppercase = non-terminal
+  </div>
+
+  <div class="input-card">
+
+    <textarea id="grammar-input" spellcheck="false"
+      placeholder="S -> AB | ε&#10;A -> aA | a&#10;B -> bB | b"></textarea>
+
+    <div class="input-foot">
+      <button id="simplify-btn" class="simplify-btn">
+        Simplify Grammar
+      </button>
+    </div>
+
+  </div>
+
+  <div id="error-msg" class="error-msg hidden"></div>
+
+</section>
+    <!-- ═══════════════════════  RESULTS  ═══════════════════════ -->
+    <section id="results" class="results hidden">
+
+      <!-- Step 0 -->
+      <div class="step-card" id="card-0">
+        <div class="step-hdr">
+          <div class="step-num s0">0</div>
+          <div>
+            <h3 class="step-title">Original Grammar</h3>
+            <p class="step-desc">The input CFG before any simplification.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <div id="s0-grammar" class="grammar-box"></div>
+        </div>
+      </div>
+
+      <!-- Connector 1 -->
+      <div class="connector">
+        <div class="conn-line"></div>
+        <div class="conn-chip">Step 1</div>
+        <div class="conn-line"></div>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="step-card" id="card-1">
+        <div class="step-hdr">
+          <div class="step-num s1">1</div>
+          <div>
+            <h3 class="step-title">Remove Useless Symbols</h3>
+            <p class="step-desc">Eliminate non-generating and unreachable symbols and their productions.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="grammar-label">After removing useless symbols:</div>
+          <div id="s1-grammar" class="grammar-box"></div>
+        </div>
+      </div>
+
+      <!-- Connector 2 -->
+      <div class="connector">
+        <div class="conn-line"></div>
+        <div class="conn-chip">Step 2</div>
+        <div class="conn-line"></div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-card" id="card-2">
+        <div class="step-hdr">
+          <div class="step-num s2">2</div>
+          <div>
+            <h3 class="step-title">Eliminate Null (ε) Productions</h3>
+            <p class="step-desc">Find nullable variables and derive new productions without them.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="grammar-label">Removed unreachable symbols<span class="diff-note">(green = newly derived)</span></div>
+          <div id="s2-grammar" class="grammar-box"></div>
+        </div>
+      </div>
+
+      <!-- Connector 3 -->
+      <div class="connector">
+        <div class="conn-line"></div>
+        <div class="conn-chip">Step 3</div>
+        <div class="conn-line"></div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-card" id="card-3">
+        <div class="step-hdr">
+          <div class="step-num s3">3</div>
+          <div>
+            <h3 class="step-title">Remove Unit Productions</h3>
+            <p class="step-desc">Eliminate A → B productions using unit-pair transitive closure.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="grammar-label">Generated new rules without ε</div>
+          <div id="s3-grammar" class="grammar-box"></div>
+        </div>
+      </div>
+
+      <!-- Connector Final -->
+      <div class="connector">
+        <div class="conn-line"></div>
+        <div class="conn-chip final-chip">Result</div>
+        <div class="conn-line"></div>
+      </div>
+
+      <!-- Final -->
+      <div class="step-card final-card" id="card-final">
+        <div class="step-hdr">
+          <div class="step-num s-final">✓</div>
+          <div>
+            <h3 class="step-title">Simplified Grammar</h3>
+            <p class="step-desc">The final CFG — free of useless symbols, null productions, and unit productions.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <div id="final-grammar" class="grammar-box final-box"></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="js/parser.js"></script>
+  <script src="js/simplifier.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
